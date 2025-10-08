@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://bcejwr7vwqdmr"]
+
+[ext_resource type="Script" uid="uid://4ischehnf16r" path="res://zombie.gd" id="1_uiaus"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ddwgs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhbfn"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ddwgs"]
+
+[node name="Zombie" type="RigidBody3D" groups=["Zombie"]]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+contact_monitor = true
+max_contacts_reported = 2
+linear_damp = 0.5
+script = ExtResource("1_uiaus")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_ddwgs")
+surface_material_override/0 = SubResource("StandardMaterial3D_nhbfn")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_ddwgs")
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

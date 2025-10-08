@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://dl5b5o410k0n"]
+
+[ext_resource type="Script" uid="uid://cfpep1npqt15" path="res://ville.gd" id="1_pjeqk"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ddwgs"]
+size = Vector3(50, 0.1, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ifhar"]
+albedo_color = Color(0, 0.73736054, 0.3116455, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ddwgs"]
+size = Vector3(50, 0.1, 50)
+
+[node name="Ville" type="Node3D"]
+script = ExtResource("1_pjeqk")
+
+[node name="Trottoir" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trottoir"]
+mesh = SubResource("BoxMesh_ddwgs")
+surface_material_override/0 = SubResource("StandardMaterial3D_ifhar")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trottoir"]
+shape = SubResource("BoxShape3D_ddwgs")
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.75156355, 0.6596607, 0, -0.6596607, 0.75156355, 0, 24.060179, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.53241843, 0.8464813, 0, -0.8464813, 0.53241843, 0, 26.040146, 26.792866)

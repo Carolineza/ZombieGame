@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://vh8ghgm75rag"]
+
+[ext_resource type="Script" uid="uid://cru00kfhna0ym" path="res://humain.gd" id="1_wd23i"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ddwgs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3k1h"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ddwgs"]
+
+[node name="Humain" type="RigidBody3D" groups=["Humain"]]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+contact_monitor = true
+max_contacts_reported = 2
+linear_damp = 0.5
+script = ExtResource("1_wd23i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_ddwgs")
+surface_material_override/0 = SubResource("StandardMaterial3D_c3k1h")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_ddwgs")
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
