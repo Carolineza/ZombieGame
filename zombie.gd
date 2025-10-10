@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-var vitesse = 10
+var vitesse = 13
 var sx: int = 50
 var sz: int = 50
 var _mesh: MeshInstance3D = null
