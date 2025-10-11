@@ -5,8 +5,9 @@ var humain_scene = preload("res://humain.tscn")
 var zombie_scene = preload("res://zombie.tscn")
 
 # === PARAMÈTRES DU JEU ===
-var nb_humains = 100
-var nb_zombies = 70
+# Ces valeurs seront définies par le menu avant le lancement
+var nb_humains: int = 0
+var nb_zombies: int = 0
 
 # === LABELS D'INTERFACE ===
 var score_label: Label
@@ -58,7 +59,7 @@ func _process(delta: float) -> void:
 	if time_left <= 0:
 		time_left = 0
 		_end_game()   # Appel de la fin du jeu
-		return         # <-- IMPORTANT : empêche la réécriture "Temps restant : 0.0 s"
+		return         # Empêche la réécriture "Temps restant : 0.0 s"
 
 	# Mise à jour des affichages
 	_update_timer()

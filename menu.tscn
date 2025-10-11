@@ -1,0 +1,99 @@
+[gd_scene load_steps=6 format=3 uid="uid://8j4lphq0sb47"]
+
+[ext_resource type="Script" uid="uid://dq5p6hgj6f6oc" path="res://menu.gd" id="1_lti8b"]
+
+[sub_resource type="SystemFont" id="SystemFont_lti8b"]
+
+[sub_resource type="FontVariation" id="FontVariation_lti8b"]
+fallbacks = Array[Font]([null, null])
+base_font = SubResource("SystemFont_lti8b")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_lti8b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lti8b"]
+bg_color = Color(0.78007686, 0.5813121, 0.09258836, 1)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lti8b")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09743673, 0.287904, 0.110299505, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 230.0
+offset_right = 504.0
+offset_bottom = 270.0
+
+[node name="Panel" type="Panel" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Form" type="VBoxContainer" parent="CenterContainer/Panel"]
+layout_mode = 0
+offset_right = 377.0
+offset_bottom = 254.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/Form"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_lti8b")
+theme_override_font_sizes/font_size = 40
+text = "Configurer la partie"
+
+[node name="RowZombie" type="HBoxContainer" parent="CenterContainer/Panel/Form"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Form/RowZombie"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxLine_lti8b")
+text = "Zombies :"
+
+[node name="ZombieSpin" type="SpinBox" parent="CenterContainer/Panel/Form/RowZombie"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+min_value = 1.0
+max_value = 500.0
+value = 80.0
+
+[node name="RowHumain" type="HBoxContainer" parent="CenterContainer/Panel/Form"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Form/RowHumain"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Humains :
+"
+
+[node name="HumainSpin" type="SpinBox" parent="CenterContainer/Panel/Form/RowHumain"]
+custom_minimum_size = Vector2(80, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+min_value = 1.0
+max_value = 500.0
+value = 80.0
+
+[node name="PlayButton" type="Button" parent="CenterContainer/Panel/Form"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_lti8b")
+text = "Jouer"
+
+[connection signal="pressed" from="CenterContainer/Panel/Form/PlayButton" to="." method="_on_play_button_pressed"]

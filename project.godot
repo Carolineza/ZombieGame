@@ -11,6 +11,6 @@ config_version=5
 [application]
 
 config/name="ZOMBIE"
-run/main_scene="res://ville.tscn"
+run/main_scene="uid://8j4lphq0sb47"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"

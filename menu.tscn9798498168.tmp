@@ -1,0 +1,64 @@
+[gd_scene load_steps=2 format=3 uid="uid://8j4lphq0sb47"]
+
+[ext_resource type="Script" uid="uid://dq5p6hgj6f6oc" path="res://menu.gd" id="1_lti8b"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lti8b")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Form" type="VBoxContainer" parent="CenterContainer/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/Form"]
+layout_mode = 2
+text = "Configurer la partie"
+
+[node name="RowZombie" type="HBoxContainer" parent="CenterContainer/Panel/Form/Title"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Form/Title/RowZombie"]
+layout_mode = 2
+text = "Zombies :"
+
+[node name="ZombieSpin" type="SpinBox" parent="CenterContainer/Panel/Form/Title/RowZombie"]
+layout_mode = 2
+min_value = 1.0
+max_value = 500.0
+value = 80.0
+
+[node name="RowHumain" type="HBoxContainer" parent="CenterContainer/Panel/Form"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/Panel/Form/RowHumain"]
+layout_mode = 2
+text = "Humains :
+"
+
+[node name="HumainSpin" type="SpinBox" parent="CenterContainer/Panel/Form/RowHumain"]
+layout_mode = 2
+min_value = 1.0
+max_value = 500.0
+value = 100.0
+
+[node name="PlayButton" type="Button" parent="CenterContainer/Panel/Form"]
+layout_mode = 2
+text = "Jouer"
+
+[connection signal="pressed" from="CenterContainer/Panel/Form/PlayButton" to="." method="_on_play_button_pressed"]
