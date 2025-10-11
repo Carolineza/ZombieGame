@@ -6,7 +6,7 @@
 size = Vector3(50, 0.1, 50)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ifhar"]
-albedo_color = Color(1.215, 1.126186, 1.1381397, 1)
+albedo_color = Color(0.16906337, 0.5370033, 0.24505095, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ddwgs"]
 size = Vector3(50, 0.1, 50)
@@ -31,3 +31,16 @@ transform = Transform3D(1, 0, 0, 0, 0.75156355, 0.6596607, 0, -0.6596607, 0.7515
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.53241843, 0.8464813, 0, -0.8464813, 0.53241843, 0, 26.040146, 26.792866)
 fov = 67.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -224.0
+offset_bottom = 75.0
+grow_horizontal = 0
+text = "Humains : 100 | Zombies : 70
+
+"
