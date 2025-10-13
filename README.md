@@ -1,3 +1,6 @@
+
+====== JEU DE ZOMBIE ==================
+
 Le jeu met en scène deux types d’agents autonomes : les Humains et les Zombies, qui interagissent dans un environnement 3D selon des règles locales simples.
 L’objectif est d’observer l’émergence de comportements collectifs à partir de ces interactions individuelles.
 
