@@ -29,7 +29,7 @@ Pendant la partie, un compteur en temps réel affiche le nombre d’humains et d
 
 -Deviennent infectés (jaunes) s’ils entrent en contact avec un zombie.
 
--Peuvent redevenir sains (verts) s’ils touchent un humain non infecté.
+-Peuvent redevenir sains (verts) s’ils touchent un humain non infecté (sauvetage).
 
 -Se déplacent plus lentement pendant une courte période après infection.
 
@@ -43,5 +43,5 @@ Pendant la partie, un compteur en temps réel affiche le nombre d’humains et d
 
 -Peuvent infecter les humains lors d’une collision.
 
--Sont éliminés s’ils sont entourés par un groupe de trois humains.
+-Sont éliminés s’ils sont entourés par un groupe de trois humains ou plus.
 
