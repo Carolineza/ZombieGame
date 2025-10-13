@@ -27,8 +27,7 @@ Pendant la partie, un compteur en temps réel affiche le nombre d’humains et d
 
 -Se déplacent librement dans la zone.
 
--Deviennent infectés (jaunes) s’ils entrent en contact avec un zombie. ->>> Vitesse est reduite pour l'humain infecté
-
+-Deviennent infectés (jaunes) s’ils entrent en contact avec un zombie. 
 -Peuvent redevenir sains (verts) s’ils touchent un humain non infecté (sauvetage).
 
 -Se déplacent plus lentement pendant une courte période après infection.
